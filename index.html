@@ -44,10 +44,12 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
   <div class="wrap">
     <div class="brand">
       <a href="#archive">High School Research Archive</a>
-      <span>Independent High School Researcher · High School Research Archive</span>
+      <span>Sara Shaik · Cox Mill High School, North Carolina</span>
     </div>
     <nav class="main" aria-label="Main">
       <a href="#archive" id="nav-archive">Archive</a>
+      <a href="#glossary" id="nav-glossary">Glossary</a>
+      <a href="#about" id="nav-about">About</a>
       <a href="#standards" id="nav-standards">Standards</a>
     </nav>
   </div>
@@ -81,6 +83,10 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
 .tags li{border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.85rem;color:var(--ink)}
 .feat .btn{align-self:flex-start}
+.about{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 32px;max-width:820px;margin-top:40px;scroll-margin-top:16px}
+.about h2{font-size:1.5rem;margin-bottom:10px}
+.about p{margin:0 0 12px;max-width:66ch}
+.about p:last-child{margin-bottom:0}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:48px 0 8px}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
 .how h3{font-size:1.1rem;margin-bottom:6px}
@@ -115,6 +121,13 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
       <ul class="tags"><li>Biomedical Engineering</li><li>IMU</li><li>Literature Review</li></ul>
       <a class="btn ghost" href="#papers-imu-drift-autism-screening">Read the paper</a>
     </article>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>Hi, I'm Sara Shaik. I'm a student at Cox Mill High School in North Carolina, and engineering is what I keep coming back to.</p>
+      <p>I started this archive to separate what technology can really do from what marketing says it can do. My first paper asks how far you can trust a cheap wearable motion sensor, and where the claims run ahead of the physics. Everything here comes from cited sources. When I add new work, it goes in as a dated addendum, so you can see what I knew and when.</p>
+      <p>New to the terms? The <a href="#glossary">glossary</a> explains each one in plain words.</p>
+    </section>
 
     <div class="how">
       <div><h3>Sourced claims</h3><p>Every number in a paper traces to a reference listed at the bottom of that paper.</p></div>
@@ -152,6 +165,9 @@ pre.cite-box{margin:0;white-space:pre-wrap;word-break:break-word;font:.85rem/1.5
 .paper p{margin:0 0 14px;max-width:68ch}
 .paper ul{padding-left:20px;margin:0 0 14px;max-width:68ch}
 .paper li{margin-bottom:8px}
+.plain{background:var(--tint);border-radius:10px;padding:14px 18px;margin:18px 0 0}
+.paper .plain h2{margin:0 0 6px;font-size:1.05rem}
+.paper .plain p{margin:0}
 .abstract{border-left:4px solid var(--accent);padding:4px 0 4px 18px;margin:0 0 8px}
 .abstract h2{margin-top:0;font-size:1.15rem}
 figure{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -184,8 +200,10 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
           <li><button data-t="s1">1. Background</button></li>
           <li><button data-t="s2">2. Failure modes</button></li>
           <li><button data-t="s3">3. Evaluation framework</button></li>
-          <li><button data-t="s4">4. Ethics and scope</button></li>
-          <li><button data-t="s5">5. References</button></li>
+          <li><button data-t="s4">4. Planned bench test</button></li>
+          <li><button data-t="s5">5. Limitations</button></li>
+          <li><button data-t="s6">6. Ethics and scope</button></li>
+          <li><button data-t="s7">7. References</button></li>
           <li><button data-t="notes">Author's Notes</button></li>
         </ol>
       </aside>
@@ -193,7 +211,7 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
       <article class="paper">
         <p class="eyebrow">Literature review · Biomedical Engineering · IMU</p>
         <h1>Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines for Autism Research</h1>
-        <div class="byline"><span><b>Independent High School Researcher</b></span><span>High School Research Archive</span><span>December 2025</span><span>About 5 min read</span></div>
+        <div class="byline"><span><b>Sara Shaik</b></span><span>Cox Mill High School, North Carolina</span><span>December 2025</span><span>About 5 min read</span></div>
 
         <div class="cite">
           <div class="cite-head">
@@ -211,6 +229,11 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
           <h2>Abstract</h2>
           <p>Wearable inertial measurement units (IMUs) are studied for capturing motor patterns outside clinics, yet low-cost sensors face drift, noise, and false alarms in everyday environments. This paper synthesizes public-health surveillance context, wearable sensing literature, and IMU error physics to define an evaluation framework for movement-screening pipelines without presenting fabricated experimental results.</p>
         </section>
+
+        <div class="plain">
+          <h2>In plain words</h2>
+          <p>Small, cheap motion sensors can slowly slip away from the truth, get confused by everyday movement, and set off false alarms. This paper lays out how to check for those problems before anyone trusts a sensor to screen for anything. I did not run an experiment, so it reports no results of my own. New terms are explained in the <a href="#glossary">glossary</a>.</p>
+        </div>
 
         <h2 id="s1">1. Background and public-health context</h2>
         <p>In the CDC's April 2025 MMWR report on 2022 ADDM Network surveillance across 16 U.S. sites, observed autism prevalence among 8-year-old children was 32.2 per 1,000 (about 1 in 31), ranging from 9.7 in Laredo, Texas to 53.1 in California, with a 3.4 male-to-female ratio. Because clinic visits are brief, researchers examine wearables such as accelerometers, IMUs, and multimodal bands to track behavior and physiology in daily settings.</p>
@@ -288,10 +311,27 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
           <li><b>Group-aware validation.</b> Keep participant recordings isolated across train and test splits and report false-alarm rates alongside precision and recall.</li>
         </ul>
 
-        <h2 id="s4">4. Ethics and scope</h2>
+        <h2 id="s4">4. A planned bench test</h2>
+        <p>I have not run this test. It is the plan I would follow, and any future results would go in a dated addendum.</p>
+        <ul>
+          <li><b>Static run.</b> Fix an IMU on a rigid, still surface and record its output for as long as practical, then compute an Allan deviation plot to find the noise, bias instability, and drift regions.</li>
+          <li><b>Temperature check.</b> Repeat the static run at different temperatures to see whether the readings shift.</li>
+          <li><b>Ablation.</b> Process the same recordings with no filter, then with calibration, then with calibration and filtering, and compare.</li>
+          <li><b>Group-aware split.</b> If human recordings are ever used, keep each participant entirely in either training or testing, and report false-alarm rate, precision, and recall.</li>
+        </ul>
+
+        <h2 id="s5">5. Limitations</h2>
+        <ul>
+          <li>This is a literature synthesis. It contains no experiments and no data collected by me.</li>
+          <li>It does not compare specific sensor models.</li>
+          <li>It does not evaluate any autism screening method, and it makes no clinical claim.</li>
+          <li>The Allan deviation figure is conceptual, so it cannot be used to read off real sensor values.</li>
+        </ul>
+
+        <h2 id="s6">6. Ethics and scope</h2>
         <p>IMU pipelines are research and decision-support concepts, not standalone medical diagnoses. Future human-data work requires ethics approval, informed consent, data minimization, and transparent error reporting.</p>
 
-        <h2 id="s5">5. References</h2>
+        <h2 id="s7">7. References</h2>
         <ol class="refs">
           <li>CDC MMWR (2025). <a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm</a></li>
           <li>CDC Autism Data &amp; Statistics. <a href="https://www.cdc.gov/autism/data-research/index.html" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/autism/data-research/index.html</a></li>
@@ -303,14 +343,55 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
         <section class="notes" id="notes">
           <h2>Author's Notes</h2>
           <dl>
-            <div><dt>Why I Chose This Topic</dt><dd>Inspired by wearable head-movement screening concepts and wanting to separate real signal limits from marketing claims.</dd></div>
-            <div><dt>Time Spent</dt><dd>Initial scoping, source verification, and architecture drafting completed in one focused research session.</dd></div>
-            <div><dt>Key Takeaway</dt><dd>Hardware drift, confounding motion, and evaluation splits determine whether a wearable pipeline is trustworthy before any clinical claim.</dd></div>
-            <div><dt>Next Step</dt><dd>Document any future bench runs in a clearly dated addendum rather than editing past claims.</dd></div>
+            <div><dt>Why I Chose This Topic</dt><dd>I got interested in this after reading about wearable head-movement screening ideas. I wanted to figure out which limits come from the sensors themselves and which are just marketing claims.</dd></div>
+            <div><dt>Time Spent</dt><dd>I did the scoping, checked my sources, and drafted the pipeline design in one focused research session.</dd></div>
+            <div><dt>Key Takeaway</dt><dd>Before anyone makes a clinical claim, a wearable pipeline has to be trustworthy. That depends on hardware drift, confusing everyday motion, and how the data is split for testing.</dd></div>
+            <div><dt>Next Step</dt><dd>If I run bench tests later, I will add them as a dated addendum instead of editing what I already wrote.</dd></div>
           </dl>
         </section>
       </article>
     </div>
+  </div>
+</main>
+
+<main id="view-glossary" hidden>
+<style>
+.gloss{padding:40px 0 16px}
+.gloss h1{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:12px}
+.gloss p.lead{max-width:62ch;color:#33383f;margin:0 0 24px}
+.gloss dl{display:grid;gap:12px;margin:0}
+.gloss dl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;max-width:820px}
+.gloss dt{font-family:var(--serif);font-weight:600;font-size:1.1rem;color:var(--accent)}
+.gloss dd{margin:4px 0 0;max-width:66ch}
+</style>
+  <div class="wrap">
+    <section class="gloss">
+      <p class="eyebrow">Plain-language terms</p>
+      <h1>Glossary</h1>
+      <p class="lead">Short definitions for the terms used in the IMU paper. The numbers themselves come from the cited sources.</p>
+      <dl>
+        <div><dt>Accelerometer</dt><dd>A sensor that measures how quickly something speeds up, slows down, or tilts relative to gravity.</dd></div>
+        <div><dt>Ablation check</dt><dd>Removing or swapping one processing step, such as a filter, and running the same recordings again to see what that step actually does.</dd></div>
+        <div><dt>ADDM Network</dt><dd>The CDC's Autism and Developmental Disabilities Monitoring Network. It tracks how common autism is among 8-year-old children at several U.S. sites.</dd></div>
+        <div><dt>Allan deviation</dt><dd>A way to measure how stable a sensor's output is over different averaging times. Plotted on log scales, its slopes point to different kinds of error.</dd></div>
+        <div><dt>Bias instability</dt><dd>Slow, random wandering in a sensor's zero point. It sets the flat floor on an Allan deviation plot.</dd></div>
+        <div><dt>Calibration</dt><dd>Measuring a sensor's known errors and correcting for them so the readings are closer to the truth.</dd></div>
+        <div><dt>Confounding motion</dt><dd>Everyday movement of other body parts that mixes into the signal and makes one specific movement hard to isolate.</dd></div>
+        <div><dt>Drift</dt><dd>A slow change in a sensor's reading over time even though the real motion has not changed. It grows when a signal is added up over time (integrated).</dd></div>
+        <div><dt>False positive</dt><dd>An alert that fires when nothing meaningful happened, such as one set off by a bus vibration or a posture shift.</dd></div>
+        <div><dt>False-alarm rate</dt><dd>How often a system raises an alert when there is nothing to detect.</dd></div>
+        <div><dt>Filtering</dt><dd>Processing a signal to remove unwanted parts, such as high-frequency noise.</dd></div>
+        <div><dt>Group-aware validation</dt><dd>Testing a model on people whose recordings were kept out of training, so the test shows how it works on new people.</dd></div>
+        <div><dt>Gyroscope</dt><dd>A sensor that measures how fast something rotates.</dd></div>
+        <div><dt>IMU (inertial measurement unit)</dt><dd>A small device that combines motion sensors, usually an accelerometer and a gyroscope, to track movement.</dd></div>
+        <div><dt>MMWR</dt><dd>The CDC's Morbidity and Mortality Weekly Report, which publishes public-health findings.</dd></div>
+        <div><dt>Precision and recall</dt><dd>Precision asks how many of a system's alerts were correct. Recall asks how many of the real events it caught.</dd></div>
+        <div><dt>Prevalence</dt><dd>The share of a group that has a condition, here written as cases per 1,000 children.</dd></div>
+        <div><dt>Train and test split</dt><dd>Dividing data into one part for building a model and another part for checking it.</dd></div>
+        <div><dt>White noise</dt><dd>Fast, random jitter in a signal. It shows up as a slope of -1/2 on an Allan deviation plot.</dd></div>
+      </dl>
+      <p style="margin-top:22px"><a class="back" href="#papers-imu-drift-autism-screening">Read the IMU paper →</a></p>
+    </section>
   </div>
 </main>
 
@@ -330,26 +411,27 @@ footer.standards small{color:var(--muted)}
       <li>No synthetic clinical data is reported.</li>
       <li>The archive is maintained in 2026.</li>
     </ul>
-    <small>Independent High School Researcher · High School Research Archive</small>
+    <small>Sara Shaik · Cox Mill High School, North Carolina</small>
   </div>
 </footer>
 
 <script>
 (function(){
   var PAPER='papers-imu-drift-autism-screening';
-  var home=document.getElementById('view-home'), paper=document.getElementById('view-paper');
-  var navA=document.getElementById('nav-archive'), navS=document.getElementById('nav-standards');
+  var home=document.getElementById('view-home'), paper=document.getElementById('view-paper'), gloss=document.getElementById('view-glossary');
+  var navs={archive:document.getElementById('nav-archive'),glossary:document.getElementById('nav-glossary'),about:document.getElementById('nav-about'),standards:document.getElementById('nav-standards')};
 
   function route(){
     var h=(location.hash||'').replace('#','');
-    var isPaper=(h===PAPER);
-    home.hidden=isPaper; paper.hidden=!isPaper;
-    navA.removeAttribute('aria-current'); navS.removeAttribute('aria-current');
+    var isPaper=(h===PAPER), isGloss=(h==='glossary');
+    home.hidden=isPaper||isGloss; paper.hidden=!isPaper; gloss.hidden=!isGloss;
+    for(var k in navs) navs[k].removeAttribute('aria-current');
     if(isPaper){ document.title='Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines'; window.scrollTo(0,0); }
+    else if(isGloss){ document.title='Glossary | High School Research Archive'; navs.glossary.setAttribute('aria-current','page'); window.scrollTo(0,0); }
     else {
       document.title='High School Research Archive';
-      if(h==='standards'){ navS.setAttribute('aria-current','page'); var f=document.getElementById('standards'); if(f) f.scrollIntoView(); }
-      else { navA.setAttribute('aria-current','page'); window.scrollTo(0,0); }
+      if(h==='standards'||h==='about'){ navs[h].setAttribute('aria-current','page'); var f=document.getElementById(h); if(f) f.scrollIntoView(); }
+      else { navs.archive.setAttribute('aria-current','page'); window.scrollTo(0,0); }
     }
   }
   window.addEventListener('hashchange',route);
@@ -373,8 +455,8 @@ footer.standards small{color:var(--muted)}
 
   /* Citation */
   var CITES={
-    apa:'Independent High School Researcher. (2025, December). Signal reliability and drift limits in low-cost IMU movement-screening pipelines for autism research. High School Research Archive.',
-    bib:'@misc{imu_drift_autism_screening_2025,\n  author       = {{Independent High School Researcher}},\n  title        = {Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines for Autism Research},\n  year         = {2025},\n  month        = dec,\n  howpublished = {High School Research Archive},\n  note         = {Literature synthesis; no experimental data reported}\n}'
+    apa:'Shaik, S. (2025, December). Signal reliability and drift limits in low-cost IMU movement-screening pipelines for autism research. Cox Mill High School, North Carolina.',
+    bib:'@misc{imu_drift_autism_screening_2025,\n  author       = {Shaik, Sara},\n  title        = {Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines for Autism Research},\n  year         = {2025},\n  month        = dec,\n  howpublished = {Cox Mill High School, North Carolina},\n  note         = {Literature synthesis; no experimental data reported}\n}'
   };
   var fmt='apa', box=document.getElementById('cite-box'), copyBtn=document.getElementById('copy-btn');
   function showCite(){ box.textContent=CITES[fmt]; }
@@ -411,7 +493,7 @@ footer.standards small{color:var(--muted)}
       if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
-  var ids=['abstract','s1','s2','s3','s4','s5','notes'];
+  var ids=['abstract','s1','s2','s3','s4','s5','s6','s7','notes'];
   function spy(){
     if(paper.hidden) return;
     var cur=ids[0];
