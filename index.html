@@ -124,10 +124,10 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
 
     <section class="about" id="about">
       <h2>About</h2>
-      <p>Hi, I'm Sara Shaik, a student at Cox Mill High School in North Carolina.</p>
-      <p>I love engineering, especially software and robotics. I compete in VEX Robotics, and I also do Model UN, Speech and Debate, Mock Trial, and National Beta Club. I play tennis and tutor at Eye Level Learning.</p>
-      <p>I made this site to share the research I write. My first paper is about whether cheap wearable motion sensors can be trusted, and where the sales pitch goes further than the science.</p>
-      <p>New to the terms? The <a href="#glossary">glossary</a> explains each one in plain words.</p>
+      <p>Hi, I'm Sara Shaik, a student at Cox Mill High School in North Carolina. I love engineering, especially software and robotics, and I compete in VEX Robotics.</p>
+      <p>This archive started with a question. I came across the idea of wearable devices that could help screen for autism by tracking how someone moves their head, and I wanted to know how much of that idea holds up. Which limits come from the sensors themselves, and which are just marketing claims?</p>
+      <p>So I started reading. I looked into how autism is measured in the United States, how the tiny motion sensors inside wearables work, and why those sensors slowly drift away from the truth. I wrote down what I found, and this site is where it lives.</p>
+      <p>Away from the keyboard, I do Model UN, Speech and Debate, Mock Trial, and National Beta Club, play tennis, and tutor at Eye Level Learning. More papers are on the way, and the <a href="#glossary">glossary</a> is there if a term is new.</p>
     </section>
 
     <div class="how">
@@ -177,6 +177,11 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:12px;max-width:68ch}
 figcaption b{color:var(--ink)}
 ol.refs{padding-left:22px;margin:0;max-width:68ch}
 ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto}
+.paper table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem;line-height:1.45}
+.paper th,.paper td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.paper thead th{background:var(--tint);color:var(--ink);font-weight:600}
+.paper tbody th{font-weight:600}
 .notes{margin-top:44px;background:var(--tint);border:1px solid #d5deec;border-radius:12px;padding:24px 26px}
 .notes h2{margin:0 0 14px;font-size:1.3rem}
 .notes dl{margin:0;display:grid;gap:14px}
@@ -201,10 +206,12 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
           <li><button data-t="s1">1. Background</button></li>
           <li><button data-t="s2">2. Failure modes</button></li>
           <li><button data-t="s3">3. Evaluation framework</button></li>
-          <li><button data-t="s4">4. Planned bench test</button></li>
-          <li><button data-t="s5">5. Limitations</button></li>
-          <li><button data-t="s6">6. Ethics and scope</button></li>
-          <li><button data-t="s7">7. References</button></li>
+          <li><button data-t="s4">4. What the datasheets say</button></li>
+          <li><button data-t="s5">5. Planned bench test</button></li>
+          <li><button data-t="s6">6. What I conclude</button></li>
+          <li><button data-t="s7">7. Limitations</button></li>
+          <li><button data-t="s8">8. Ethics and scope</button></li>
+          <li><button data-t="s9">9. References</button></li>
           <li><button data-t="notes">Author's Notes</button></li>
         </ol>
       </aside>
@@ -212,7 +219,7 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
       <article class="paper">
         <p class="eyebrow">Literature review · Biomedical Engineering · IMU</p>
         <h1>Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines for Autism Research</h1>
-        <div class="byline"><span><b>Sara Shaik</b></span><span>Cox Mill High School, North Carolina</span><span>December 2025</span><span>About 5 min read</span></div>
+        <div class="byline"><span><b>Sara Shaik</b></span><span>Cox Mill High School, North Carolina</span><span>December 2025</span><span>About 9 min read</span></div>
 
         <div class="cite">
           <div class="cite-head">
@@ -233,7 +240,7 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
 
         <div class="plain">
           <h2>In plain words</h2>
-          <p>Small, cheap motion sensors can slowly slip away from the truth, get confused by everyday movement, and set off false alarms. This paper lays out how to check for those problems before anyone trusts a sensor to screen for anything. I did not run an experiment, so it reports no results of my own. New terms are explained in the <a href="#glossary">glossary</a>.</p>
+          <p>Small, cheap motion sensors can slowly slip away from the truth, get confused by everyday movement, and set off false alarms. This paper lays out how to check for those problems before anyone trusts a sensor to screen for anything. I did not run an experiment, so it reports no results of my own, but it does compare the noise numbers that manufacturers publish for a few popular sensors. New terms are explained in the <a href="#glossary">glossary</a>.</p>
         </div>
 
         <h2 id="s1">1. Background and public-health context</h2>
@@ -312,33 +319,73 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
           <li><b>Group-aware validation.</b> Keep participant recordings isolated across train and test splits and report false-alarm rates alongside precision and recall.</li>
         </ul>
 
-        <h2 id="s4">4. A planned bench test</h2>
+        <h2 id="s4">4. What the datasheets say</h2>
+        <p>Manufacturers publish typical noise figures for their low-cost IMUs. Table 1 lists the noise density each maker states. Noise density describes fast, random jitter, which is the white-noise region of Figure 2. It is not a measure of drift.</p>
+        <figure>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th scope="col">Sensor</th><th scope="col">Accelerometer noise density</th><th scope="col">Gyroscope noise density</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">BMI160 (Bosch)</th><td>180 µg/√Hz</td><td>0.007 °/s/√Hz</td><td><a href="https://bosch-sensortec.com/bst/products/all_products/bmi160" target="_blank" rel="noopener noreferrer">Bosch product page</a></td></tr>
+                <tr><th scope="row">BMI260 (Bosch)</th><td>160 µg/√Hz</td><td>0.008 °/s/√Hz</td><td><a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bmi260-fl000.pdf" target="_blank" rel="noopener noreferrer">Bosch BMI260 flyer</a></td></tr>
+                <tr><th scope="row">LSM6DS3US (STMicroelectronics)</th><td>90 µg/√Hz (±2 g, high-performance mode)</td><td>0.006 °/s/√Hz (6 mdps/√Hz, high-performance mode)</td><td><a href="https://www.alldatasheet.net/html-pdf/880684/STMICROELECTRONICS/LSM6DS3US/40986/21/LSM6DS3US.html" target="_blank" rel="noopener noreferrer">ST datasheet (copy)</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption><b>Table 1.</b> Typical noise density values as stated by each manufacturer. Test conditions differ between documents, so the rows show what each maker publishes, not a head-to-head test. I did not measure any of these sensors.</figcaption>
+        </figure>
+        <ul>
+          <li><b>Datasheet versions differ.</b> Bosch's BMI160 product page lists a gyroscope noise density of 0.007 °/s/√Hz and a typical gyroscope offset of ±3 °/s. An earlier Bosch flyer for the same part lists 0.008 °/s/√Hz and ±10 °/s. Check which version a number comes from.</li>
+          <li><b>Temperature matters.</b> The same Bosch page lists a gyroscope offset change of 0.05 °/s per kelvin. By simple arithmetic, a 10 K change could shift the offset by about 0.5 °/s, which is why the temperature check in Section 3 matters.</li>
+          <li><b>Different documents report different numbers.</b> The InertialSense guide reports bias instability (1.5 °/hr for the gyroscope of its IMX-6) from a 24-hour static test at 25 °C. That is a different measurement from noise density, so the two cannot be compared directly.</li>
+          <li><b>A popular part is no longer made.</b> TDK lists the ICM-42670-P as the recommended replacement for the end-of-life MPU-6050, a common hobby sensor. I left it out of Table 1 because I could not confirm its noise figures.</li>
+        </ul>
+
+        <h2 id="s5">5. A planned bench test</h2>
         <p>I have not run this test. It is the plan I would follow, and any future results would go in a dated addendum.</p>
         <ul>
-          <li><b>Static run.</b> Fix an IMU on a rigid, still surface and record its output for as long as practical, then compute an Allan deviation plot to find the noise, bias instability, and drift regions.</li>
+          <li><b>Static run.</b> Fix an IMU on a rigid, still surface and record its output for as long as practical, then compute an Allan deviation plot to find the noise, bias instability, and drift regions. MathWorks describes estimating these noise parameters from data logged from a stationary gyroscope.</li>
           <li><b>Temperature check.</b> Repeat the static run at different temperatures to see whether the readings shift.</li>
           <li><b>Ablation.</b> Process the same recordings with no filter, then with calibration, then with calibration and filtering, and compare.</li>
           <li><b>Group-aware split.</b> If human recordings are ever used, keep each participant entirely in either training or testing, and report false-alarm rate, precision, and recall.</li>
         </ul>
 
-        <h2 id="s5">5. Limitations</h2>
+        <h2 id="s6">6. What I conclude</h2>
+        <p>These are my own readings of the sources above. They are not experimental results.</p>
+        <ul>
+          <li><b>A datasheet is a starting point.</b> It lists typical values under set conditions. It does not tell you how a sensor behaves over hours, across temperatures, or on a real person.</li>
+          <li><b>Compare like with like.</b> Noise density, bias instability, and temperature offset measure different things. A sensor can look good on one and poor on another.</li>
+          <li><b>Strong claims need strong tests.</b> A scoping review of wearables for autistic youth concludes that the current evidence is limited and needs further investigation. A screening claim should be backed by bench tests, ablation checks, and participant-level splits first.</li>
+        </ul>
+
+        <h2 id="s7">7. Limitations</h2>
         <ul>
           <li>This is a literature synthesis. It contains no experiments and no data collected by me.</li>
-          <li>It does not compare specific sensor models.</li>
+          <li>It compares manufacturers' published numbers for three sensors, but it does not test any sensor.</li>
+          <li>Datasheet values are typical figures measured under different conditions, so they are not directly comparable.</li>
+          <li>I have not read the 2026 JMIR systematic review on sensor-based autism detection in full, so I do not draw conclusions from it.</li>
           <li>It does not evaluate any autism screening method, and it makes no clinical claim.</li>
           <li>The Allan deviation figure is conceptual, so it cannot be used to read off real sensor values.</li>
         </ul>
 
-        <h2 id="s6">6. Ethics and scope</h2>
+        <h2 id="s8">8. Ethics and scope</h2>
         <p>IMU pipelines are research and decision-support concepts, not standalone medical diagnoses. Future human-data work requires ethics approval, informed consent, data minimization, and transparent error reporting.</p>
 
-        <h2 id="s7">7. References</h2>
+        <h2 id="s9">9. References</h2>
         <ol class="refs">
           <li>CDC MMWR (2025). <a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm</a></li>
           <li>CDC Autism Data &amp; Statistics. <a href="https://www.cdc.gov/autism/data-research/index.html" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/autism/data-research/index.html</a></li>
-          <li>PMC13172776, Wearable Technologies Review. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13172776/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC13172776/</a></li>
+          <li>Hernández-Capistrán, J., et al. (2024). Commercial Wearables for the Management of People with Autism Spectrum Disorder: A Review. <i>Biosensors</i>. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11591563/" target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11591563/</a></li>
           <li>PMC10300978, Wrist-Worn IMU Hand/Finger Sensing. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10300978/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC10300978/</a></li>
           <li>InertialSense Allan Deviation Guide. <a href="https://docs.inertialsense.com/user-manual/imx/performance/allan_deviation/" target="_blank" rel="noopener noreferrer">https://docs.inertialsense.com/user-manual/imx/performance/allan_deviation/</a></li>
+          <li>Scoping review of wearable technology for autistic youth (PMC7685500). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7685500" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC7685500</a></li>
+          <li>MathWorks. Inertial sensor noise analysis using Allan variance. <a href="https://ch.mathworks.com/help/nav/ug/inertial-sensor-noise-analysis-using-allan-variance.html" target="_blank" rel="noopener noreferrer">https://ch.mathworks.com/help/nav/ug/inertial-sensor-noise-analysis-using-allan-variance.html</a></li>
+          <li>Bosch Sensortec. BMI160 product page. <a href="https://bosch-sensortec.com/bst/products/all_products/bmi160" target="_blank" rel="noopener noreferrer">https://bosch-sensortec.com/bst/products/all_products/bmi160</a></li>
+          <li>Bosch Sensortec. BMI160 product flyer. <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bmi160-fl000.pdf" target="_blank" rel="noopener noreferrer">https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bmi160-fl000.pdf</a></li>
+          <li>Bosch Sensortec. BMI260 product flyer. <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bmi260-fl000.pdf" target="_blank" rel="noopener noreferrer">https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bmi260-fl000.pdf</a></li>
+          <li>STMicroelectronics. LSM6DS3US datasheet (copy hosted by alldatasheet.net). <a href="https://www.alldatasheet.net/html-pdf/880684/STMICROELECTRONICS/LSM6DS3US/40986/21/LSM6DS3US.html" target="_blank" rel="noopener noreferrer">https://www.alldatasheet.net/html-pdf/880684/STMICROELECTRONICS/LSM6DS3US/40986/21/LSM6DS3US.html</a></li>
+          <li>TDK InvenSense. MPU-6050 product page. <a href="https://invensense.tdk.com/?p=559" target="_blank" rel="noopener noreferrer">https://invensense.tdk.com/?p=559</a></li>
+          <li>Further reading, not used for any claim above: Wang, Y., et al. (2026). Mobile and Wearable Sensor-Based Machine Learning for Autism Detection: Systematic Review and Three-Level Diagnostic Meta-Analysis. <i>JMIR</i>. <a href="https://www.jmir.org/2026/1/e98575/PDF" target="_blank" rel="noopener noreferrer">https://www.jmir.org/2026/1/e98575/PDF</a></li>
         </ol>
 
         <section class="notes" id="notes">
@@ -378,6 +425,7 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
         <div><dt>Bias instability</dt><dd>Slow, random wandering in a sensor's zero point. It sets the flat floor on an Allan deviation plot.</dd></div>
         <div><dt>Calibration</dt><dd>Measuring a sensor's known errors and correcting for them so the readings are closer to the truth.</dd></div>
         <div><dt>Confounding motion</dt><dd>Everyday movement of other body parts that mixes into the signal and makes one specific movement hard to isolate.</dd></div>
+        <div><dt>Datasheet</dt><dd>The document a manufacturer publishes with a part's specifications, such as its noise and temperature behavior. Values are usually typical figures measured under set conditions.</dd></div>
         <div><dt>Drift</dt><dd>A slow change in a sensor's reading over time even though the real motion has not changed. It grows when a signal is added up over time (integrated).</dd></div>
         <div><dt>False positive</dt><dd>An alert that fires when nothing meaningful happened, such as one set off by a bus vibration or a posture shift.</dd></div>
         <div><dt>False-alarm rate</dt><dd>How often a system raises an alert when there is nothing to detect.</dd></div>
@@ -386,6 +434,7 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
         <div><dt>Gyroscope</dt><dd>A sensor that measures how fast something rotates.</dd></div>
         <div><dt>IMU (inertial measurement unit)</dt><dd>A small device that combines motion sensors, usually an accelerometer and a gyroscope, to track movement.</dd></div>
         <div><dt>MMWR</dt><dd>The CDC's Morbidity and Mortality Weekly Report, which publishes public-health findings.</dd></div>
+        <div><dt>Noise density</dt><dd>How much random jitter a sensor adds per square root of bandwidth. It describes fast noise, not slow drift.</dd></div>
         <div><dt>Precision and recall</dt><dd>Precision asks how many of a system's alerts were correct. Recall asks how many of the real events it caught.</dd></div>
         <div><dt>Prevalence</dt><dd>The share of a group that has a condition, here written as cases per 1,000 children.</dd></div>
         <div><dt>Train and test split</dt><dd>Dividing data into one part for building a model and another part for checking it.</dd></div>
@@ -494,7 +543,7 @@ footer.standards small{color:var(--muted)}
       if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
-  var ids=['abstract','s1','s2','s3','s4','s5','s6','s7','notes'];
+  var ids=['abstract','s1','s2','s3','s4','s5','s6','s7','s8','s9','notes'];
   function spy(){
     if(paper.hidden) return;
     var cur=ids[0];
