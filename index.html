@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>High School Research Archive</title>
+<title>Research Archive by Sara Shaik</title>
 <meta name="claude:search" content="An editorial science-blog research archive by an independent high school researcher. The homepage lists one featured literature review on IMU drift in autism movement-screening wearables; the paper page has a table of contents, SVG figures, references and a copy-citation button. Light, serif-headed blog layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,8 +43,8 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
 <header class="site">
   <div class="wrap">
     <div class="brand">
-      <a href="#archive">High School Research Archive</a>
-      <span>Sara Shaik · Cox Mill High School, North Carolina</span>
+      <a href="#archive">Research Archive</a>
+      <span>by Sara Shaik · Cox Mill High School, North Carolina</span>
     </div>
     <nav class="main" aria-label="Main">
       <a href="#archive" id="nav-archive">Archive</a>
@@ -74,6 +74,8 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
 .section-title{font-size:1.6rem;margin:36px 0 0}
 .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px;box-shadow:0 1px 2px rgba(20,30,50,.04);display:flex;flex-direction:column;gap:14px;max-width:820px}
 .feat[hidden]{display:none}
+.none{margin:0 0 8px;color:var(--muted)}
+.feat+.feat{margin-top:20px}
 .feat h3{font-size:1.65rem}
 .feat h3 a{color:var(--ink);text-decoration:none}
 .feat h3 a:hover{color:var(--accent)}
@@ -95,23 +97,15 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
   <div class="wrap">
     <section class="hero">
       <p class="eyebrow">Independent high school engineering research</p>
-      <h1>How reliable are the sensors we wear?</h1>
-      <p class="lead">A research archive by Sara Shaik, an independent high school researcher. It collects my research on wearable sensor reliability: where low-cost motion sensors drift, what confuses them, and what evidence a screening claim needs before anyone should trust it.</p>
-      <a class="btn" href="#papers-imu-drift-autism-screening">Open the IMU paper</a>
+      <h1>Engineering research by Sara Shaik</h1>
+      <p class="lead">I'm a high school student writing research papers on engineering questions I want answers to. Each paper cites its sources and says plainly what is known and what is not. My first paper asks how far you can trust a cheap wearable motion sensor.</p>
+      <a class="btn" id="latest" href="#papers-imu-drift-autism-screening">Read the latest paper</a>
     </section>
 
     <h2 class="section-title" id="archive-list">Archive</h2>
     <div class="filters" role="group" aria-label="Filter papers">
-      <div class="frow"><span class="lab">Topic</span>
-        <button class="pill" data-group="topic" data-val="all" aria-pressed="true">All</button>
-        <button class="pill" data-group="topic" data-val="Biomedical Engineering" aria-pressed="false">Biomedical Engineering</button>
-        <button class="pill" data-group="topic" data-val="IMU" aria-pressed="false">IMU</button>
-        <button class="pill" data-group="topic" data-val="Literature Review" aria-pressed="false">Literature Review</button>
-      </div>
-      <div class="frow"><span class="lab">Status</span>
-        <button class="pill" data-group="status" data-val="all" aria-pressed="true">All</button>
-        <button class="pill" data-group="status" data-val="Complete Synthesis" aria-pressed="false">Complete Synthesis</button>
-      </div>
+      <div class="frow" id="f-topic"><span class="lab">Topic</span></div>
+      <div class="frow" id="f-status"><span class="lab">Status</span></div>
     </div>
 
     <article class="feat" id="card-imu" data-topics="Biomedical Engineering|IMU|Literature Review" data-status="Complete Synthesis">
@@ -121,6 +115,8 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
       <ul class="tags"><li>Biomedical Engineering</li><li>IMU</li><li>Literature Review</li></ul>
       <a class="btn ghost" href="#papers-imu-drift-autism-screening">Read the paper</a>
     </article>
+
+    <p id="none" class="none" hidden>No papers match these filters. Choose "All" to see every paper.</p>
 
     <section class="about" id="about">
       <h2>About</h2>
@@ -138,7 +134,7 @@ nav.main a[aria-current="page"]{background:var(--accent);color:#fff}
   </div>
 </main>
 
-<main id="view-paper" hidden>
+<main class="paper-view" id="paper-imu" data-route="papers-imu-drift-autism-screening" data-title="Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines" hidden>
 <style>
 .paper-top{padding:28px 0 8px}
 .back{display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-weight:600;font-size:.95rem}
@@ -203,12 +199,12 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
         <h2>Contents</h2>
         <ol>
           <li><button data-t="abstract">Abstract</button></li>
-          <li><button data-t="s1">1. Background</button></li>
+          <li><button data-t="s1">1. Introduction</button></li>
           <li><button data-t="s2">2. Failure modes</button></li>
           <li><button data-t="s3">3. Evaluation framework</button></li>
           <li><button data-t="s4">4. What the datasheets say</button></li>
           <li><button data-t="s5">5. Planned bench test</button></li>
-          <li><button data-t="s6">6. What I conclude</button></li>
+          <li><button data-t="s6">6. Discussion and conclusions</button></li>
           <li><button data-t="s7">7. Limitations</button></li>
           <li><button data-t="s8">8. Ethics and scope</button></li>
           <li><button data-t="s9">9. References</button></li>
@@ -221,16 +217,16 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
         <h1>Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines for Autism Research</h1>
         <div class="byline"><span><b>Sara Shaik</b></span><span>Cox Mill High School, North Carolina</span><span>December 2025</span><span>Updated December 2026</span><span>About 9 min read</span></div>
 
-        <div class="cite">
+        <div class="cite" data-apa="Shaik, S. (2025, December). Signal reliability and drift limits in low-cost IMU movement-screening pipelines for autism research. Cox Mill High School, North Carolina." data-bib="@misc{imu_drift_autism_screening_2025,&#10;  author       = {Shaik, Sara},&#10;  title        = {Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines for Autism Research},&#10;  year         = {2025},&#10;  month        = dec,&#10;  howpublished = {Cox Mill High School, North Carolina},&#10;  note         = {Literature synthesis; no experimental data reported}&#10;}">
           <div class="cite-head">
             <strong>Cite this paper</strong>
             <div class="cite-ctrl">
               <button class="pill" data-fmt="apa" aria-pressed="true">APA</button>
               <button class="pill" data-fmt="bib" aria-pressed="false">BibTeX</button>
-              <button class="copy" id="copy-btn" type="button">Copy citation</button>
+              <button class="copy" type="button">Copy citation</button>
             </div>
           </div>
-          <pre class="cite-box" id="cite-box"></pre>
+          <pre class="cite-box"></pre>
         </div>
 
         <section class="abstract" id="abstract">
@@ -243,8 +239,9 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
           <p>Small, cheap motion sensors can slowly slip away from the truth, get confused by everyday movement, and set off false alarms. This paper lays out how to check for those problems before anyone trusts a sensor to screen for anything. I did not run an experiment, so it reports no results of my own, but it does compare the noise numbers that manufacturers publish for a few popular sensors. New terms are explained in the <a href="#glossary">glossary</a>.</p>
         </div>
 
-        <h2 id="s1">1. Background and public-health context</h2>
+        <h2 id="s1">1. Introduction and public-health context</h2>
         <p>In the CDC's April 2025 MMWR report on 2022 ADDM Network surveillance across 16 U.S. sites, observed autism prevalence among 8-year-old children was 32.2 per 1,000 (about 1 in 31), ranging from 9.7 in Laredo, Texas to 53.1 in California, with a 3.4 male-to-female ratio. Because clinic visits are brief, researchers examine wearables such as accelerometers, IMUs, and multimodal bands to track behavior and physiology in daily settings.</p>
+        <p><b>Scope.</b> This review asks how far a low-cost IMU can be trusted in a movement-screening pipeline. It draws on CDC surveillance data, manufacturers' published datasheets, and review articles indexed on PubMed Central, and it covers sensor error, evaluation design, and ethics. It does not test any sensor or evaluate any screening method.</p>
 
         <figure>
           <svg viewBox="0 0 760 170" role="img" aria-labelledby="f1t f1d">
@@ -350,7 +347,7 @@ ol.refs li{margin-bottom:10px;overflow-wrap:anywhere}
           <li><b>Group-aware split.</b> If human recordings are ever used, keep each participant entirely in either training or testing, and report false-alarm rate, precision, and recall.</li>
         </ul>
 
-        <h2 id="s6">6. What I conclude</h2>
+        <h2 id="s6">6. Discussion and conclusions</h2>
         <p>These are my own readings of the sources above. They are not experimental results.</p>
         <ul>
           <li><b>A datasheet is a starting point.</b> It lists typical values under set conditions. It does not tell you how a sensor behaves over hours, across temperatures, or on a real person.</li>
@@ -467,90 +464,103 @@ footer.standards small{color:var(--muted)}
 
 <script>
 (function(){
-  var PAPER='papers-imu-drift-autism-screening';
-  var home=document.getElementById('view-home'), paper=document.getElementById('view-paper'), gloss=document.getElementById('view-glossary');
+  /* To add a paper: copy an <article class="feat"> card and a <main class="paper-view"> section, and give them a new route name. */
+  var views=[].slice.call(document.querySelectorAll('main.paper-view'));
+  var home=document.getElementById('view-home'), gloss=document.getElementById('view-glossary');
   var navs={archive:document.getElementById('nav-archive'),glossary:document.getElementById('nav-glossary'),about:document.getElementById('nav-about'),standards:document.getElementById('nav-standards')};
+  var SITE='Research Archive by Sara Shaik';
 
   function route(){
     var h=(location.hash||'').replace('#','');
-    var isPaper=(h===PAPER), isGloss=(h==='glossary');
-    home.hidden=isPaper||isGloss; paper.hidden=!isPaper; gloss.hidden=!isGloss;
+    var pv=views.filter(function(v){return v.dataset.route===h;})[0];
+    var isGloss=(h==='glossary');
+    home.hidden=!!pv||isGloss; gloss.hidden=!isGloss;
+    views.forEach(function(v){v.hidden=(v!==pv);});
     for(var k in navs) navs[k].removeAttribute('aria-current');
-    if(isPaper){ document.title='Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines'; window.scrollTo(0,0); }
-    else if(isGloss){ document.title='Glossary | High School Research Archive'; navs.glossary.setAttribute('aria-current','page'); window.scrollTo(0,0); }
+    if(pv){ document.title=pv.dataset.title; window.scrollTo(0,0); spy(); }
+    else if(isGloss){ document.title='Glossary | '+SITE; navs.glossary.setAttribute('aria-current','page'); window.scrollTo(0,0); }
     else {
-      document.title='High School Research Archive';
+      document.title=SITE;
       if(h==='standards'||h==='about'){ navs[h].setAttribute('aria-current','page'); var f=document.getElementById(h); if(f) f.scrollIntoView(); }
       else { navs.archive.setAttribute('aria-current','page'); window.scrollTo(0,0); }
     }
   }
-  window.addEventListener('hashchange',route);
-  route();
 
-  /* Filter pills */
+  /* Filters, built from the cards on the page */
+  var cards=[].slice.call(document.querySelectorAll('article.feat'));
   var sel={topic:'all',status:'all'};
-  var card=document.getElementById('card-imu');
+  function uniq(list){return list.filter(function(x,i){return x&&list.indexOf(x)===i;});}
+  var topics=uniq([].concat.apply([],cards.map(function(c){return c.dataset.topics.split('|');})));
+  var statuses=uniq(cards.map(function(c){return c.dataset.status;}));
   function applyFilter(){
-    var topics=card.dataset.topics.split('|'), st=card.dataset.status;
-    var ok=(sel.topic==='all'||topics.indexOf(sel.topic)>-1)&&(sel.status==='all'||sel.status===st);
-    card.hidden=!ok;
+    var shown=0;
+    cards.forEach(function(c){
+      var ok=(sel.topic==='all'||c.dataset.topics.split('|').indexOf(sel.topic)>-1)&&(sel.status==='all'||sel.status===c.dataset.status);
+      c.hidden=!ok; if(ok) shown++;
+    });
+    document.getElementById('none').hidden=shown>0;
   }
-  document.querySelectorAll('.pill[data-group]').forEach(function(b){
-    b.addEventListener('click',function(){
-      sel[b.dataset.group]=b.dataset.val;
-      document.querySelectorAll('.pill[data-group="'+b.dataset.group+'"]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      applyFilter();
+  function buildPills(rowId,group,values){
+    var row=document.getElementById(rowId);
+    ['all'].concat(values).forEach(function(v){
+      var b=document.createElement('button');
+      b.className='pill'; b.type='button'; b.textContent=(v==='all'?'All':v);
+      b.setAttribute('aria-pressed',v==='all'?'true':'false');
+      b.addEventListener('click',function(){
+        sel[group]=v;
+        [].forEach.call(row.querySelectorAll('.pill'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        applyFilter();
+      });
+      row.appendChild(b);
     });
-  });
+  }
+  buildPills('f-topic','topic',topics);
+  buildPills('f-status','status',statuses);
+  var firstLink=document.querySelector('article.feat h3 a');
+  if(firstLink) document.getElementById('latest').href=firstLink.getAttribute('href');
 
-  /* Citation */
-  var CITES={
-    apa:'Shaik, S. (2025, December). Signal reliability and drift limits in low-cost IMU movement-screening pipelines for autism research. Cox Mill High School, North Carolina.',
-    bib:'@misc{imu_drift_autism_screening_2025,\n  author       = {Shaik, Sara},\n  title        = {Signal Reliability and Drift Limits in Low-Cost IMU Movement-Screening Pipelines for Autism Research},\n  year         = {2025},\n  month        = dec,\n  howpublished = {Cox Mill High School, North Carolina},\n  note         = {Literature synthesis; no experimental data reported}\n}'
-  };
-  var fmt='apa', box=document.getElementById('cite-box'), copyBtn=document.getElementById('copy-btn');
-  function showCite(){ box.textContent=CITES[fmt]; }
-  showCite();
-  document.querySelectorAll('.pill[data-fmt]').forEach(function(b){
-    b.addEventListener('click',function(){
-      fmt=b.dataset.fmt;
-      document.querySelectorAll('.pill[data-fmt]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      showCite(); copyBtn.textContent='Copy citation';
-    });
-  });
+  /* Per-paper: citation block and table of contents */
   function fallbackCopy(t){
     var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select(); var ok=false;
     try{ ok=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(ta); return ok;
   }
-  copyBtn.addEventListener('click',function(){
-    var t=CITES[fmt];
-    function done(ok){
-      copyBtn.textContent=ok?'Copied':'Select the text and copy';
-      setTimeout(function(){copyBtn.textContent='Copy citation';},2200);
-    }
-    try{
-      navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(fallbackCopy(t));});
-    }catch(e){ done(fallbackCopy(t)); }
-  });
-
-  /* Table of contents */
-  var tocBtns=document.querySelectorAll('aside.toc button');
-  tocBtns.forEach(function(b){
-    b.addEventListener('click',function(){
-      var el=document.getElementById(b.dataset.t);
-      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  views.forEach(function(v){
+    var cite=v.querySelector('.cite'); if(!cite) return;
+    var box=cite.querySelector('.cite-box'), copyBtn=cite.querySelector('.copy'), fmt='apa';
+    function show(){ box.textContent=fmt==='apa'?cite.dataset.apa:cite.dataset.bib; }
+    show();
+    [].forEach.call(cite.querySelectorAll('.pill[data-fmt]'),function(b){
+      b.addEventListener('click',function(){
+        fmt=b.dataset.fmt;
+        [].forEach.call(cite.querySelectorAll('.pill[data-fmt]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        show(); copyBtn.textContent='Copy citation';
+      });
+    });
+    copyBtn.addEventListener('click',function(){
+      var t=box.textContent;
+      function done(ok){ copyBtn.textContent=ok?'Copied':'Select the text and copy'; setTimeout(function(){copyBtn.textContent='Copy citation';},2200); }
+      try{ navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(fallbackCopy(t));}); }
+      catch(e){ done(fallbackCopy(t)); }
+    });
+    [].forEach.call(v.querySelectorAll('aside.toc button'),function(b){
+      b.addEventListener('click',function(){
+        var el=document.getElementById(b.dataset.t);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
     });
   });
-  var ids=['abstract','s1','s2','s3','s4','s5','s6','s7','s8','s9','notes'];
   function spy(){
-    if(paper.hidden) return;
-    var cur=ids[0];
-    ids.forEach(function(id){var el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<140) cur=id;});
-    tocBtns.forEach(function(b){b.classList.toggle('on',b.dataset.t===cur);});
+    var v=views.filter(function(x){return !x.hidden;})[0]; if(!v) return;
+    var btns=[].slice.call(v.querySelectorAll('aside.toc button')); if(!btns.length) return;
+    var cur=btns[0].dataset.t;
+    btns.forEach(function(b){var el=document.getElementById(b.dataset.t); if(el&&el.getBoundingClientRect().top<140) cur=b.dataset.t;});
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.t===cur);});
   }
-  window.addEventListener('scroll',spy,{passive:true}); spy();
+  window.addEventListener('scroll',spy,{passive:true});
+  window.addEventListener('hashchange',route);
+  route();
 })();
 </script>
 </body>
